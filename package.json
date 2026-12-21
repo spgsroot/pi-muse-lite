@@ -1,0 +1,16 @@
+{
+  "name": "pi-muse-lite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "overrides": { "@earendil-works/pi-coding-agent": { "minimatch": "11.0.20", "semver": "7.8.6" } },
+  "description": "A small Windows Pi + ACP harness for local BXD Muse Glimmer",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "setup": "npm ci --prefix browser --ignore-scripts --no-audit --no-fund && npm ci --prefix bridge --ignore-scripts --no-audit --no-fund && node configure.mjs",
+    "test": "node tests/policy-check.mjs && node tests/context-check.mjs && node tests/instructions-check.mjs && python -B tests/guard-check.py",
+    "test:browser": "node browser/smart-check.mjs",
+    "test:live": "python -B browser/check.py && python -B browser/agent-check.py"
+  },
+  "dependencies": { "@earendil-works/pi-coding-agent": "1.10.0" }
+}

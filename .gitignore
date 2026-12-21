@@ -1,0 +1,15 @@
+node_modules/
+/agent/
+/bridge/provider.json
+/bin/context-url
+**/sessions/
+**/auth.json
+*.env
+.env*
+*.log
+*.err
+*.jsonl
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store

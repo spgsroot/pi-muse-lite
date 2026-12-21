@@ -1,0 +1,16 @@
+{
+  "defaultProvider": "bxd",
+  "defaultModel": "muse-glimmer-uncensored",
+  "enabledModels": ["bxd/muse-glimmer-uncensored"],
+  "defaultThinkingLevel": "low",
+  "defaultTools": ["read", "grep", "find", "edit", "write"],
+  "defaultProjectTrust": "never",
+  "enableSkillCommands": false,
+  "quietStartup": true,
+  "hideThinkingBlock": true,
+  "cacheWarming": "off",
+  "images": {"blockImages": true},
+  "compaction": {"enabled": true, "reserveTokens": 22528, "keepRecentTokens": 8192},
+  "retry": {"enabled": true, "maxRetries": 1, "baseDelayMs": 800, "provider": {"maxRetries": 0}},
+  "httpIdleTimeoutMs": 480000
+}

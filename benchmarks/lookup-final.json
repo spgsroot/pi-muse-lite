@@ -1,0 +1,195 @@
+[
+  {
+    "case": "greeting",
+    "ok": true,
+    "sec": 1.937,
+    "calls": [],
+    "errors": 0,
+    "first": 1218,
+    "new": 1218,
+    "out_tokens": 17,
+    "stop": "stop"
+  },
+  {
+    "case": "search",
+    "ok": true,
+    "sec": 3.594,
+    "calls": [
+      "find",
+      "grep",
+      "grep",
+      "read"
+    ],
+    "errors": 0,
+    "first": 1237,
+    "new": 1240,
+    "out_tokens": 343,
+    "stop": "stop"
+  },
+  {
+    "case": "lookup",
+    "ok": true,
+    "sec": 2.328,
+    "calls": [
+      "grep"
+    ],
+    "errors": 0,
+    "first": 1239,
+    "new": 1029,
+    "out_tokens": 129,
+    "stop": "stop"
+  },
+  {
+    "case": "retry",
+    "ok": false,
+    "sec": 3.766,
+    "calls": [
+      "grep",
+      "read",
+      "edit",
+      "read"
+    ],
+    "errors": 0,
+    "first": 1261,
+    "new": 1212,
+    "out_tokens": 396,
+    "stop": "stop"
+  },
+  {
+    "case": "pair",
+    "ok": true,
+    "sec": 4.343,
+    "calls": [
+      "grep",
+      "read",
+      "read",
+      "edit",
+      "edit",
+      "grep"
+    ],
+    "errors": 0,
+    "first": 1250,
+    "new": 1289,
+    "out_tokens": 464,
+    "stop": "stop"
+  },
+  {
+    "case": "create",
+    "ok": true,
+    "sec": 2.516,
+    "calls": [
+      "write",
+      "read"
+    ],
+    "errors": 0,
+    "first": 1243,
+    "new": 1053,
+    "out_tokens": 196,
+    "stop": "stop"
+  },
+  {
+    "case": "range",
+    "ok": true,
+    "sec": 3.359,
+    "calls": [
+      "grep",
+      "read",
+      "edit",
+      "read"
+    ],
+    "errors": 0,
+    "first": 1245,
+    "new": 1170,
+    "out_tokens": 337,
+    "stop": "stop"
+  },
+  {
+    "case": "unicode",
+    "ok": true,
+    "sec": 3.172,
+    "calls": [
+      "grep",
+      "edit",
+      "grep"
+    ],
+    "errors": 0,
+    "first": 1242,
+    "new": 1143,
+    "out_tokens": 287,
+    "stop": "stop"
+  },
+  {
+    "case": "literal",
+    "ok": true,
+    "sec": 4.875,
+    "calls": [
+      "grep",
+      "read",
+      "grep"
+    ],
+    "errors": 0,
+    "first": 1240,
+    "new": 1283,
+    "out_tokens": 561,
+    "stop": "stop"
+  },
+  {
+    "case": "missing",
+    "ok": true,
+    "sec": 2.204,
+    "calls": [
+      "grep"
+    ],
+    "errors": 0,
+    "first": 1246,
+    "new": 1028,
+    "out_tokens": 122,
+    "stop": "stop"
+  },
+  {
+    "case": "multi",
+    "ok": true,
+    "sec": 3.296,
+    "calls": [
+      "find",
+      "read",
+      "edit",
+      "read"
+    ],
+    "errors": 0,
+    "first": 1239,
+    "new": 1187,
+    "out_tokens": 318,
+    "stop": "stop"
+  },
+  {
+    "case": "nested",
+    "ok": true,
+    "sec": 3.86,
+    "calls": [
+      "grep",
+      "read",
+      "edit",
+      "read"
+    ],
+    "errors": 0,
+    "first": 1254,
+    "new": 1217,
+    "out_tokens": 387,
+    "stop": "stop"
+  },
+  {
+    "case": "exact",
+    "ok": true,
+    "sec": 2.922,
+    "calls": [
+      "write",
+      "read"
+    ],
+    "errors": 0,
+    "first": 1262,
+    "new": 1091,
+    "out_tokens": 254,
+    "stop": "stop"
+  }
+]

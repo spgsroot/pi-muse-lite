@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {filterPrompt} from '../bridge/instructions.mjs';
+const header='<system_instructions>\nThe following instructions come from the BB plugin "bb-guide":\noptional\nThe following folder instructions come from .bb/AGENTS.md:\nkeep project rules\n</system_instructions>';
+const req = JSON.stringify({method:'session/prompt',params:{prompt:[{type:'text',text:header},{type:'text',text:'keep optional text verbatim'}]}});
+assert.equal(filterPrompt(req,false),req);
+const blocks=JSON.parse(filterPrompt(req,true)).params.prompt;
+assert.match(blocks[0].text,/keep project rules/);
+assert.doesNotMatch(blocks[0].text,/optional/);
+assert.equal(blocks[1].text,'keep optional text verbatim');
+console.log('PASS ACP prompt pass-through and optional compact header');

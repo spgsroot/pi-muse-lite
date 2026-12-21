@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {callKey,deadlines,effort,Progress,resultKey,runaway,watched} from '../guard/policy.ts';
+const key=callKey('read',{path:'a',offset:1});
+assert.equal(key,callKey('read',{offset:1,path:'a'}));
+assert.notEqual(key,callKey('read',{path:'a',offset:2}));
+assert.equal(callKey('bash',{command:'foo',timeout:30}),callKey('bash',{command:'foo',timeout:60}));
+const guard=new Progress();
+const record=(txt,err=false)=>guard.record(key,resultKey(key,err,txt),err);
+for(let i=0;i<50;i++) { assert.equal(guard.block(key),undefined);record(`${i}`); }
+assert.equal(guard.history.length,24);record('49');assert.equal(guard.block(key).terminate,false);assert.equal(guard.block(key).terminate,true);
+const failed=new Progress();for(let i=0;i<2;i++)failed.record(key,resultKey(key,true,`timestamp ${i}`),true);
+assert.ok(failed.block(key)?.block);
+const chunk='0123456789abcdefgh Заголовок строки номер четыре; '.repeat(5);
+assert.ok(runaway(chunk.repeat(6),true));assert.ok(runaway(chunk.repeat(8),false));assert.ok(!runaway(chunk.repeat(2),true));
+assert.ok(!runaway('```'+chunk.repeat(8),false));assert.ok(!runaway(Array.from({length:550},(_,i)=>'item '+i).join('\n'),false));
+assert.equal(effort('<system_instructions>debug architecture</system_instructions>\n\nПривет!'),'none');
+assert.equal(effort('Find this text in a browser'),'low');assert.equal(effort('Fix a bug in the parser'),'medium');assert.equal(effort('Analyze a deadlock'),'high');
+assert.ok(deadlines('cmake --build .').idle>deadlines('echo test').idle);assert.equal(deadlines('echo test',0.1).hard,0.1);
+assert.equal(deadlines('ls',1e7).hard,3600);
+const fake={exec:(cmd,cwd,opt)=>new Promise((resolve,reject)=>{
+  const t=setTimeout(()=>resolve(42),330);
+  const p=cmd==='active'?setInterval(()=>opt.onData(Buffer.from('ok')),35):undefined;
+  opt.signal.addEventListener('abort',()=>{clearTimeout(t);clearInterval(p);reject(Error('aborted'));},{once:true});
+  if(p)setTimeout(()=>clearInterval(p),340);
+})};
+const ops=watched(fake,()=>({idle:.16,hard:2}));
+assert.equal(await ops.exec('active','.',{onData:()=>{}}),42);
+await assert.rejects(ops.exec('silent','.',{}),/timeout:0.16 idle/);
+const c=new AbortController();const task=ops.exec('silent','.',{signal:c.signal});c.abort();await assert.rejects(task,/^Error: aborted$/);
+console.log('PASS: loops, bounded history, changed results, stream repetition, RU/EN routing, progress/idle and cancellation');
