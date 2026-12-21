@@ -14,7 +14,10 @@ await mkdir(tmp,{recursive:true});
 const cfg = JSON.parse(await readFile(file('profile','models.json'),'utf8'));
 const browser = file('browser');
 const mcp = {autoEnableCodemode:false,mcpServers:{web:{
-  command:node, args:[file('browser','server.mjs')], cwd:browser,
+  // Explicit argv keeps a space in the scoped temp path intact even when Node
+  // propagates permission flags to children via NODE_OPTIONS on Windows.
+  command:node, args:['--permission','--allow-fs-read=*',`--allow-fs-write=${tmp}`,
+                      '--allow-child-process',file('browser','server.mjs')], cwd:browser,
   env:{TEMP:tmp,TMP:tmp,TMPDIR:tmp}, timeout:35,
   exposure:'hidden', toolExposure:{browser:'direct'}
 }}};

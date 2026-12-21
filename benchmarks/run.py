@@ -19,7 +19,7 @@ def check(name):
             target.parent.mkdir(exist_ok=True, parents=True)
             target.write_text(content, encoding='utf8')
         start = time.monotonic()
-        p = subprocess.run(['cmd.exe','/d','/c',str(ROOT/'bin/pi-muse.cmd'),'--mode','json','--no-session','-p'],
+        p = subprocess.run(['cmd.exe','/d','/c','call',str(ROOT/'bin/pi-muse.cmd'),'--mode','json','--no-session','-p'],
                            input=prompt.encode(),cwd=cwd,env={**os.environ,'MUSE_ACCESS':'workspace'},
                            timeout=120,capture_output=True)
         seconds = round(time.monotonic()-start,3)

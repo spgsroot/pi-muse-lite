@@ -12,7 +12,7 @@ class Fixture(BaseHTTPRequestHandler):
 
 def check(action,prompt,expect):
     with tempfile.TemporaryDirectory(prefix='muse-smart-') as td:
-        p=s.run(['cmd.exe','/d','/c',str(root/'bin/pi-muse.cmd'),'--mode','json','--no-session','-p'],cwd=td,input=prompt.encode(),env={**os.environ,'MUSE_ACCESS':'workspace'},capture_output=True,timeout=85)
+        p=s.run(['cmd.exe','/d','/c','call',str(root/'bin/pi-muse.cmd'),'--mode','json','--no-session','-p'],cwd=td,input=prompt.encode(),env={**os.environ,'MUSE_ACCESS':'workspace'},capture_output=True,timeout=85)
         events=[json.loads(line) for line in p.stdout.splitlines() if line.startswith(b'{')]
         actions=[e['args'].get('action') for e in events if e['type']=='tool_execution_start' and e['toolName']=='mcp__web__browser']
         messages=[e['message'] for e in events if e['type']=='message_end' and e['message']['role']=='assistant']

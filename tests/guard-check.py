@@ -32,7 +32,7 @@ class Fixture(BaseHTTPRequestHandler):
 def check(title,prompt,level,plan=(),mode='workspace',extra=(),expected=None):
     global calls,steps
     calls=[];steps=plan
-    cmd=['cmd.exe','/d','/c',str(ROOT/'bin/pi-muse.cmd'),'--mode','json','--no-session','--agent-dir',str(agent),'--no-mcp',*extra,'-p']
+    cmd=['cmd.exe','/d','/c','call',str(ROOT/'bin/pi-muse.cmd'),'--mode','json','--no-session','--agent-dir',str(agent),'--no-mcp',*extra,'-p']
     p=subprocess.run(cmd,cwd=project,env={**os.environ,'MUSE_ACCESS':mode},input=prompt.encode(),capture_output=True,timeout=24)
     logs=p.stderr.decode(errors='replace');events=[json.loads(line) for line in p.stdout.splitlines() if line.startswith(b'{')]
     assert (p.returncode==0 or plan=='runaway') and calls and 'failed to load' not in logs.lower(),(p.returncode,logs[:1200],str(events[-1:])[:400])
