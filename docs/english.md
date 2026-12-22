@@ -1,5 +1,7 @@
 # Pi Muse Lite · Windows quick start
 
+Run `python -B benchmarks/report.py --table` to compare the recorded Windows BXD Muse 1.0 and 1.1 public-profile runs, including task checks and tool counts. No GPU is needed to read the data. Use page 9 of the [BXD terminal dashboard](https://github.com/spgsroot/bxd-muse/blob/main/docs/dashboard.md) for historical agent profiles. These are single end-to-end CLI runs, not model-only timings.
+
 This is a downstream profile for Pi, not a fork of the entire runtime. It uses a pinned local Pi CLI, a small guard extension, a Playwright MCP server and an optional ACP adapter. It is designed for [BXD Muse](https://github.com/spgsroot/bxd-muse). Inference may run on another computer; files and Chrome stay on the client.
 
 Install Node.js 24 LTS, Git Bash, `rg`, `fd`, Python 3.11+ for tests, and Chrome. In PowerShell, from a fresh checkout:
